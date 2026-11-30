@@ -22,4 +22,8 @@ export class SearchPage {
     await this.searchInput.fill(product);
     await this.searchButton.click();
   }
+
+  async getProductNames(): Promise<string[]> {
+    return await this.productNames.allTextContents();
+  }
 }
