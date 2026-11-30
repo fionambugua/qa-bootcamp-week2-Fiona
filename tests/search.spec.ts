@@ -13,7 +13,7 @@ test("search returns products containing pliers", async ({ page }) => {
 
   const productNames = page.locator('[data-test="product-name"]');
 
-  // Wait until the complete displayed result list contains only matching products.
+  
   await expect
     .poll(async () => {
       const names = await productNames.allTextContents();
