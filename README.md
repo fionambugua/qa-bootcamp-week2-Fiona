@@ -1,77 +1,96 @@
-# QA Bootcamp – Playwright Automation Suite
+# Week 2 QA Capstone – Toolshop Automation
 
 ## Project Overview
 
-This project contains automated UI and API tests for the Practice Software Testing application using Playwright and TypeScript.
+This project demonstrates UI and API test automation using Playwright and TypeScript against the Practice Software Testing Toolshop application.
 
-The suite covers:
-- Homepage functionality.
-- Product search.
-- User login.
-- Page Object Model implementation.
-- API cart creation and product management.
-- API negative testing for nonexistent carts.
+The capstone focuses on meaningful test selection, Page Object Model, API testing, test-data cleanup, debugging using traces and reliable condition-based waiting.
 
-## Prerequisites
+## Selected Test Cases
 
-- Node.js
-- npm
-- Git
+### C1 – Search by Name (UI)
 
-## Setup and Execution
+Searches for "pliers" and verifies that all returned product names contain the search keyword.
 
-### Step 1: Install dependencies and Chromium
+Implementation:
+- `pages/SearchPage.ts`
+- `tests/search.spec.ts`
 
-```bash
-npm install
-npx playwright install chromium
-```
+### C4 – Add to a Cart (API)
 
-### Step 2: Configure environment variables
+Creates a cart, retrieves a valid product ID, adds the product to the cart, verifies the cart contents and deletes the cart after execution.
 
-Copy the example environment file:
+Implementation:
+- `tests/cart.spec.ts`
 
-```bash
-cp .env.example .env
-```
+## Flakiness Drill
 
-Add any required environment values to `.env`.
+The flakiness drill uses a trainer-provided HTML page that responds after a random delay.
 
-### Step 3: Run the test suite
+The original test uses a fixed wait and reads the message once. The corrected test uses a Playwright web-first assertion to wait for the expected message.
 
-```bash
-npm test
-```
+Implementation:
+- `tests/drill/index.html`
+- `tests/drill/flaky-save.spec.ts`
 
-## Test Structure
-
-```text
-tests/
-  homepage.spec.ts
-  search.spec.ts
-  login.spec.ts
-  page-object.spec.ts
-  api.spec.ts
-
-pages/
-  [Page Object Model files]
-```
-
-## Debugging
-
-To open a saved Playwright trace:
-
-```bash
-npx playwright show-trace path/to/trace.zip
-```
-
-## Tools Used
+## Technologies
 
 - Playwright
 - TypeScript
 - Node.js
-- npm
+- VS Code
+- Git and GitHub
 
-## Cucumber
+## Installation
 
-The optional Cucumber-js scenario was not implemented as it was outside the required core deliverables for this submission.
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd qa-bootcamp-week2-starter
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Install Playwright browsers:
+
+```bash
+npx playwright install
+```
+
+## Running the Tests
+
+Run the UI test:
+
+```bash
+npx playwright test tests/search.spec.ts
+```
+
+Run the API test:
+
+```bash
+npx playwright test tests/cart.spec.ts
+```
+
+Run both capstone tests:
+
+```bash
+npx playwright test tests/search.spec.ts tests/cart.spec.ts
+```
+
+Run the flakiness drill 20 times:
+
+```bash
+npx playwright test tests/drill/flaky-save.spec.ts --repeat-each=20 --workers=1
+```
+
+## Failure Diagnosis
+
+An intentional assertion failure was introduced and investigated using Playwright Trace Viewer.
+
+
+
